@@ -20,6 +20,14 @@ Future _performTest(bool lazy, {required TestType type}) async {
   box = await hive.reopenBox(box);
   expect(await box.get('key'), 'value${amount - 1}');
   expect(await box.get('deleted'), null);
+
+  final cleared = box.clear();
+  final closedAfterClear = box.close();
+  expect(await cleared, 1);
+  await closedAfterClear;
+
+  box = await hive.reopenBox(box);
+  expect(await box.get('key'), null);
   await box.close();
 }
 
